@@ -101,3 +101,19 @@ SHA256：6f680d2f3fe6f4eb086edab65647d1092b077220831915c182b971da6b82f506
 - GitHub Actions 验证（fork，`feat/liquid-glass` @ `b235f4c1c25c`）：https://github.com/ExpGiftia/BiliPai-iOS/actions/runs/50558628263
 - 结果：41 项单元测试、12 项 UI 测试通过；Release archive 与 unsigned IPA 成功。新增的 `PreferencesTests.testLiquidGlassAppearancePresetDefaultsAndValidates` 通过。
 - 截图确认首页搜索胶囊、设置按钮、分区标签及悬浮底栏呈现玻璃外观；IPA `DTSDKName=iphoneos27.1`。已在 iPhone 15 / iOS 27.2.1 上安装并启动，DVT 截图确认首页液态玻璃外观。未在 iOS 17–25 旧系统上实测降级路径，未做其他页面的真机截图验收。
+
+## 2026-12-20 液态玻璃自定义 / 冒烟与稳定性
+
+- 新增「液态玻璃自定义」页（`LiquidGlassPreferences`）：玻璃透明度 20–100%（默认 65%）、文字可读性 0–100%（默认 62%）、首页搜索框/设置按钮/首页分区标签 3 个场景开关和恢复默认。
+- 透明度通过 `Glass.tint` 的 alpha 实现；可读性用文字阴影。Android 的渐进模糊/色散/形变在 SwiftUI `glassEffect` 和 `UIGlassEffect` 均无数值接口，未伪造滑杆；详见 `docs/LIQUID_GLASS.md`。
+- 新增 `glassTransparency`、`glassReadability`、`glassSearch`、`glassSettingsButton`、`glassHomeTabs`：纳入默认值、备份校验和 `PreferencesTests`。
+- 新增 UI 冒烟测试 `NavigationTests.testLiquidGlassCustomizationSmoke`：进入外观设置 → 液态玻璃自定义，检查两条滑杆、3 个开关并截图 `LiquidGlassCustomization`。
+- 测试稳定性改动：全屏关闭按钮改为取 frame 后按坐标点按并最多重试 4 次；`xcodebuild` 增加 `-retry-tests-on-failure -test-iterations 2 -test-repetition-relaunch-enabled YES`；workflow 增加 `test_only` 输入、70 分钟 shell 硬超时和失败先上传 `test.log`。
+- 同一最终提交 `b477b292`（xcode-27 / Xcode 27.1）的验证证据：
+  - [run 50605863635](https://github.com/ExpGiftia/BiliPai-iOS/actions/runs/50605863635)：42 项单元测试全部通过；HomeCategory 2/2、Navigation 4/4（含新冒烟和全屏修复）、Regression 5/5 通过；之后 XCUITest 在 `SpaceUITests` 第一个 `app.launch()` 处卡在 launch progress，到 70 分钟 shell 超时被终止（无断言失败，无 artifact）。
+  - [run 50613117533](https://github.com/ExpGiftia/BiliPai-iOS/actions/runs/50613117533)：聚焦 `SpaceUITests` 成功，2/2 通过，`TEST SUCCEEDED`。
+  - [run 50596993386](https://github.com/ExpGiftia/BiliPai-iOS/actions/runs/50596993386)：聚焦 `testLiquidGlassCustomizationSmoke` 成功，82.432 秒，截图 `LiquidGlassCustomization`。
+  - [run 50597711328](https://github.com/ExpGiftia/BiliPai-iOS/actions/runs/50597711328)：修复前全量，42 单测通过，13 条 UI 中 11 条通过，2 条失败（launch progress 超时、全屏关闭按钮 snapshot 消失），随后做了上述修复。
+  - [run 50600744825](https://github.com/ExpGiftia/BiliPai-iOS/actions/runs/50600744825)：GitHub annotation 为 “The hosted runner lost communication with the server”，属 runner 通信故障。
+- **结论**：42 项单测和 13 条 UI 测试在最终提交上都有通过记录（13 条 UI 分别分布在 506058 和 506131），但**没有获得一次完整的单 run 全绿**；iOS 27 simulator 的 XCUITest `app.launch()` launch-progress 握手卡死是 CI 环境问题，不能把分组通过写成“全量通过”。
+- 本地 Xcode 27.3 的 `build-for-testing` 编译通过；本地 iOS 27.3 模拟器 runtime 因磁盘不足未安装，未在本机执行测试。
