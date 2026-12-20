@@ -100,4 +100,4 @@ SHA256：6f680d2f3fe6f4eb086edab65647d1092b077220831915c182b971da6b82f506
 - workflow 改用 GitHub `xcode-27` runner 与 Xcode 27.1（iOS 27.1 SDK）；本地同时用 Xcode 27.3 / iOS 27.3 SDK 编译 app 成功。
 - GitHub Actions 验证（fork，`feat/liquid-glass` @ `b235f4c1c25c`）：https://github.com/ExpGiftia/BiliPai-iOS/actions/runs/50558628263
 - 结果：41 项单元测试、12 项 UI 测试通过；Release archive 与 unsigned IPA 成功。新增的 `PreferencesTests.testLiquidGlassAppearancePresetDefaultsAndValidates` 通过。
-- 截图确认首页搜索胶囊、设置按钮、分区标签及悬浮底栏呈现玻璃外观；IPA `DTSDKName=iphoneos27.1`。未在 iOS 17–25 旧系统上实测降级路径，未做 iPhone 真机视觉验收。
+- 截图确认首页搜索胶囊、设置按钮、分区标签及悬浮底栏呈现玻璃外观；IPA `DTSDKName=iphoneos27.1`。已在 iPhone 15 / iOS 27.2.1 上安装并启动，DVT 截图确认首页液态玻璃外观。未在 iOS 17–25 旧系统上实测降级路径，未做其他页面的真机截图验收。
