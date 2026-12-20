@@ -40,10 +40,11 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Unit tests on iPhone simulator
-        timeout-minutes: 60
+        timeout-minutes: 10
         run: bash scripts/build-ios.sh test
       - name: Export simulator screenshots
         if: always()
+        timeout-minutes: 3
         run: |
           if [ -d build/Tests.xcresult ]; then
             xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/screenshots
