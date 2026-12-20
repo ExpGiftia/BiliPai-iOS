@@ -57,16 +57,24 @@ final class RegressionTests:XCTestCase {
         XCTAssertFalse(app.navigationBars["播放器测试"].exists)
         let screenshot = XCTAttachment(screenshot:app.screenshot());screenshot.name = "NativeFullscreenVideo";screenshot.lifetime = .keepAlways;add(screenshot)
         let close = app.buttons.matching(NSPredicate(format:"label CONTAINS[c] 'full' OR label CONTAINS[c] 'done' OR label CONTAINS[c] 'close' OR label CONTAINS[c] 'minimize' OR label CONTAINS '退出全屏' OR label == '完成'")).firstMatch
-        // AVKit hides its controls after a short idle period. Wait once and
-        // tap immediately if they are visible; only tap the video to reveal
-        // them when they are actually absent. Do not wait again after a
-        // successful existence check: that re-check is the same race.
-        if close.waitForExistence(timeout:1) {
-            close.tap()
-        } else {
-            app.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5)).tap()
-            XCTAssertTrue(close.waitForExistence(timeout:2),app.debugDescription);close.tap()
+        // AVKit hides its controls after a short idle period. Once the close
+        // button exists, read its frame and immediately tap that screen point;
+        // close.tap() spends seconds re-resolving/scrolling and loses the
+        // control. Retry if it disappeared before the tap landed.
+        var dismissed = false
+        for _ in 0..<4 {
+            if close.waitForExistence(timeout:1) {
+                let frame = close.frame
+                let screen = app.windows.firstMatch.frame
+                if frame.width > 0, frame.height > 0, screen.width > 0, screen.height > 0 {
+                    app.coordinate(withNormalizedOffset:CGVector(dx:frame.midX/screen.width,dy:frame.midY/screen.height)).tap()
+                }
+            } else {
+                app.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5)).tap()
+            }
+            if app.navigationBars["播放器测试"].waitForExistence(timeout:2) { dismissed = true; break }
         }
+        XCTAssertTrue(dismissed,app.debugDescription)
         XCTAssertTrue(app.staticTexts["媒体仍加载"].waitForExistence(timeout:5))
         let before = Int(frames.label) ?? 0
         let advancing = NSPredicate { _,_ in (Int(frames.label) ?? 0) > before + 2 }

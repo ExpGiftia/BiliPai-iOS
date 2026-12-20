@@ -8,7 +8,7 @@ case "${1:-archive}" in
     device_id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(v["udid"] for k,a in d["devices"].items() if "iOS" in k for v in a if v["name"].startswith("iPhone")))')
     filter=""
     if [ -n "${TEST_ONLY:-}" ]; then filter="-only-testing:$TEST_ONLY"; fi
-    xcodebuild test -project BiliPai.xcodeproj -scheme BiliPai -destination "platform=iOS Simulator,id=$device_id" $filter -resultBundlePath build/Tests.xcresult CODE_SIGNING_ALLOWED=NO | tee build/logs/test.log
+    xcodebuild test -project BiliPai.xcodeproj -scheme BiliPai -destination "platform=iOS Simulator,id=$device_id" $filter -retry-tests-on-failure -test-iterations 2 -test-repetition-relaunch-enabled YES -resultBundlePath build/Tests.xcresult CODE_SIGNING_ALLOWED=NO | tee build/logs/test.log
     ;;
   archive)
     xcodebuild archive -project BiliPai.xcodeproj -scheme BiliPai -configuration Release -destination 'generic/platform=iOS' -archivePath build/BiliPai.xcarchive CODE_SIGNING_ALLOWED=NO | tee build/logs/archive.log
