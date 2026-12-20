@@ -14,7 +14,7 @@ IPA **未签名**，需要使用自己的 Apple 签名方式安装。无需将 A
 
 ## 本地开发
 
-macOS + Xcode 16.4 + XcodeGen：
+macOS + Xcode 27.1 + XcodeGen（GitHub Actions 使用 `xcode-27` runner；Xcode 27 SDK 启用系统 Liquid Glass 外观）：
 
 ```sh
 brew install xcodegen
