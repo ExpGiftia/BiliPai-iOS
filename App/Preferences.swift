@@ -11,6 +11,7 @@ enum Preferences {
         "topTabs":"推荐,热门,排行榜,直播,番剧", "bottomOrder":"0,1,2,3,4",
         "privateAuthentication":false, "cacheDays":0, "cacheLimit":256,
         "commentSort":2, "commentPreviewCount":3, "appearance":"system", "appearancePreset":"liquidGlass", "accent":"blue", "fontScale":1.0,
+        "glassTransparency":0.65, "glassReadability":0.62, "glassSearch":true, "glassSettingsButton":true, "glassHomeTabs":true,
         "autoplay":true, "rememberPosition":true, "quality":80, "defaultSpeed":1.0,
         "pip":true, "backgroundPlayback":true,
         "danmakuEnabled":true, "dmOpacity":0.85, "dmFontSize":15.0, "dmDuration":7.0,
@@ -41,7 +42,7 @@ enum Preferences {
               let root = try JSONSerialization.jsonObject(with:data) as? [String:Any],
               root["format"] as? String == "bilipai-ios-settings", root["version"] as? Int == 1,
               let values = root["values"] as? [String:Any] else { throw BiliError(message:"不是支持的 iOS 设置备份文件") }
-        let ranges: [String:ClosedRange<Double>] = ["cacheDays":0...30,"cacheLimit":64...1024,"lastSpeed":0.5...2,"commentPreviewCount":0...10,"fontScale":0.8...1.4,"defaultSpeed":0.5...2,"dmOpacity":0.1...1,"dmFontSize":10...30,"dmDuration":3...15,"dmLimit":6...100,"dmArea":0.25...1,"gridColumns":0...4,"cardWidth":120...260,"feedCount":10...50]
+        let ranges: [String:ClosedRange<Double>] = ["cacheDays":0...30,"cacheLimit":64...1024,"lastSpeed":0.5...2,"commentPreviewCount":0...10,"fontScale":0.8...1.4,"defaultSpeed":0.5...2,"dmOpacity":0.1...1,"dmFontSize":10...30,"dmDuration":3...15,"dmLimit":6...100,"dmArea":0.25...1,"gridColumns":0...4,"cardWidth":120...260,"feedCount":10...50,"glassTransparency":0.2...1,"glassReadability":0...1]
         let enums: [String:[String]] = ["coverRatio":["16:9","4:3","16:10"],"durationStyle":["outside","overlay","hidden"],"subtitleAuto":["off","on","withoutAI","auto"],"dynamicLayout":["list","grid"],"completion":["auto","pause","loop"],"dataSaver":["off","cellular","always"],"appearance":["system","light","dark"],"appearancePreset":["liquidGlass","system"],"accent":["blue","pink","green","purple","orange","custom"],"defaultFeed":["推荐","热门","排行榜"]]
         var validated: [String:Any] = [:]
         for (key,value) in values {

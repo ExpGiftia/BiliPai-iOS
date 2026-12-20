@@ -111,7 +111,9 @@ struct AppearancePreferences: View {
                 Picker("界面风格", selection: $appearancePreset) {
                     ForEach(AppearancePreset.allCases) { preset in Text(preset.title).tag(preset.rawValue) }
                 }.accessibilityIdentifier("settings.appearance.preset")
-                Text("液态玻璃为首页搜索、设置按钮和分区标签启用 iOS 26+ 原生玻璃材质；旧系统会自动降级为磨砂玻璃。")
+                NavigationLink("液态玻璃自定义") { LiquidGlassPreferences() }
+                    .accessibilityIdentifier("settings.appearance.liquidGlassCustom")
+                Text("液态玻璃为首页搜索、设置按钮和分区标签启用 iOS 26+ 原生玻璃材质；点「液态玻璃自定义」可调整透明度、可读性与生效位置。旧系统会自动降级为磨砂玻璃。")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("界面与主题") {

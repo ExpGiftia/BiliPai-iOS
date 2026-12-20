@@ -10,6 +10,9 @@ struct HomeCategoryBar:View {
     let selected:String
     let select:(String) -> Void
     @AppStorage("appearancePreset") private var appearancePreset = "liquidGlass"
+    @AppStorage("glassTransparency") private var glassTransparency = LiquidGlassDefaults.transparency
+    @AppStorage("glassReadability") private var glassReadability = LiquidGlassDefaults.readability
+    @AppStorage("glassHomeTabs") private var glassHomeTabs = true
     @ScaledMetric(relativeTo:.subheadline) private var textSize:CGFloat = 16
     @ScaledMetric(relativeTo:.subheadline) private var rowHeight:CGFloat = 44
     var body:some View {
@@ -33,7 +36,7 @@ struct HomeCategoryBar:View {
                         .frame(width:width,height:rowHeight)
                         .accessibilityIdentifier("home.category.\(tab)")
                 }
-            }.bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue, in: Capsule(), interactive: true)
+            }.bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue && glassHomeTabs, in: Capsule(), interactive: true, transparency: glassTransparency, readability: glassReadability)
         }.frame(height:rowHeight)
     }
 }

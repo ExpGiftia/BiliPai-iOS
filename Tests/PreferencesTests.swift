@@ -36,4 +36,20 @@ final class PreferencesTests: XCTestCase {
         let invalid = try JSONSerialization.data(withJSONObject: ["format": "bilipai-ios-settings", "version": 1, "values": ["appearancePreset": "unknown"]])
         XCTAssertThrowsError(try Preferences.validate(invalid))
     }
+    func testLiquidGlassCustomizationDefaultsAndValidation() throws {
+        XCTAssertEqual(Preferences.defaults["glassTransparency"] as? Double, 0.65)
+        XCTAssertEqual(Preferences.defaults["glassReadability"] as? Double, 0.62)
+        XCTAssertEqual(Preferences.defaults["glassSearch"] as? Bool, true)
+        XCTAssertEqual(Preferences.defaults["glassSettingsButton"] as? Bool, true)
+        XCTAssertEqual(Preferences.defaults["glassHomeTabs"] as? Bool, true)
+        let data = try JSONSerialization.data(withJSONObject: ["format": "bilipai-ios-settings", "version": 1, "values": ["glassTransparency": 0.5, "glassReadability": 0.3, "glassSearch": false]])
+        let values = try Preferences.validate(data)
+        XCTAssertEqual(values["glassTransparency"] as? Double, 0.5)
+        XCTAssertEqual(values["glassReadability"] as? Double, 0.3)
+        XCTAssertEqual(values["glassSearch"] as? Bool, false)
+        for bad in [["glassTransparency": 0.1], ["glassReadability": 1.5], ["glassReadability": "0.5"]] as [[String: Any]] {
+            let data = try JSONSerialization.data(withJSONObject: ["format": "bilipai-ios-settings", "version": 1, "values": bad])
+            XCTAssertThrowsError(try Preferences.validate(data))
+        }
+    }
 }

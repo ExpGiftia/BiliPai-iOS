@@ -140,15 +140,19 @@ struct HomeView: View {
     @AppStorage("defaultFeed") private var category = "推荐"
     @AppStorage("topTabs") private var topTabs = "推荐,热门,排行榜,直播,番剧"
     @AppStorage("appearancePreset") private var appearancePreset = "liquidGlass"
+    @AppStorage("glassTransparency") private var glassTransparency = LiquidGlassDefaults.transparency
+    @AppStorage("glassReadability") private var glassReadability = LiquidGlassDefaults.readability
+    @AppStorage("glassSearch") private var glassSearch = true
+    @AppStorage("glassSettingsButton") private var glassSettingsButton = true
     @State private var catalogRoute:HomeCatalogRoute?
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 12) {
                 NavigationLink { ProfileView() } label: { Cover(url: session.avatar).frame(width: 34, height: 34).clipShape(RoundedRectangle(cornerRadius: 10)) }.accessibilityLabel("个人中心")
                 NavigationLink { SearchView() } label: {
-                    HStack { Image(systemName: "magnifyingglass"); Text("搜索视频、UP主…").font(.subheadline); Spacer() }.foregroundStyle(.secondary).padding(10).bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue, in: Capsule(), interactive: true)
+                    HStack { Image(systemName: "magnifyingglass"); Text("搜索视频、UP主…").font(.subheadline); Spacer() }.foregroundStyle(.secondary).padding(10).bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue && glassSearch, in: Capsule(), interactive: true, transparency: glassTransparency, readability: glassReadability)
                 }.accessibilityLabel("搜索")
-                NavigationLink { SettingsView() } label: { Image(systemName: "gearshape").frame(width: 36, height: 36).bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue, in: Circle(), interactive: true) }.accessibilityLabel("设置")
+                NavigationLink { SettingsView() } label: { Image(systemName: "gearshape").frame(width: 36, height: 36).bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue && glassSettingsButton, in: Circle(), interactive: true, transparency: glassTransparency, readability: glassReadability) }.accessibilityLabel("设置")
             }.padding(.horizontal)
             HomeCategoryBar(tabs:NavigationOptions.topItems(topTabs),selected:category) { tab in
                 if tab == "直播" { catalogRoute = .live }

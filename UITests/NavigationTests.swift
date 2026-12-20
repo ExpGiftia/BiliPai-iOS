@@ -48,6 +48,23 @@ final class NavigationTests: XCTestCase {
         app.tabBars.buttons["听视频"].tap()
         XCTAssertTrue(app.navigationBars["听视频"].waitForExistence(timeout: 5))
     }
+    func testLiquidGlassCustomizationSmoke() {
+        let app = XCUIApplication(); app.launch()
+        XCTAssertTrue(app.tabBars.buttons["推荐"].waitForExistence(timeout: 15))
+        app.buttons["设置"].tap()
+        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        app.buttons["settings.外观与主题"].tap(); app.buttons["外观设置"].tap()
+        XCTAssertTrue(app.staticTexts["界面预设"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["settings.appearance.preset"].exists)
+        app.buttons["settings.appearance.liquidGlassCustom"].tap()
+        XCTAssertTrue(app.navigationBars["液态玻璃自定义"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.sliders["settings.glass.transparency"].exists)
+        XCTAssertTrue(app.sliders["settings.glass.readability"].exists)
+        XCTAssertTrue(app.switches["settings.glass.search"].exists)
+        XCTAssertTrue(app.switches["settings.glass.settingsButton"].exists)
+        XCTAssertTrue(app.switches["settings.glass.homeTabs"].exists)
+        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "LiquidGlassCustomization"; shot.lifetime = .keepAlways; add(shot)
+    }
     func testSettingsSearchOpensBackupAndDanmaku() {
         let app = XCUIApplication();app.launchArguments += ["-appearance", "dark"];app.launch()
         XCTAssertTrue(app.tabBars.buttons["推荐"].waitForExistence(timeout:15))
