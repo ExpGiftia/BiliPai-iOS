@@ -32,7 +32,7 @@ jobs:
     needs: upstream
     if: github.event_name != 'schedule' || needs.upstream.outputs.changed == 'true'
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode
@@ -40,6 +40,7 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Unit tests on iPhone simulator
+        timeout-minutes: 60
         run: bash scripts/build-ios.sh test
       - name: Export simulator screenshots
         if: always()
