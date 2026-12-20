@@ -27,4 +27,13 @@ final class PreferencesTests: XCTestCase {
         Preferences.clearPrivateHistory(store:store)
         XCTAssertNil(store.object(forKey:"searchHistory"));XCTAssertNil(store.object(forKey:"position.BV2.3"));XCTAssertEqual(store.string(forKey:"accent"),"pink")
     }
+    func testLiquidGlassAppearancePresetDefaultsAndValidates() throws {
+        XCTAssertEqual(Preferences.defaults["appearancePreset"] as? String, "liquidGlass")
+        for preset in ["liquidGlass", "system"] {
+            let data = try JSONSerialization.data(withJSONObject: ["format": "bilipai-ios-settings", "version": 1, "values": ["appearancePreset": preset]])
+            XCTAssertEqual(try Preferences.validate(data)["appearancePreset"] as? String, preset)
+        }
+        let invalid = try JSONSerialization.data(withJSONObject: ["format": "bilipai-ios-settings", "version": 1, "values": ["appearancePreset": "unknown"]])
+        XCTAssertThrowsError(try Preferences.validate(invalid))
+    }
 }

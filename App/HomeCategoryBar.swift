@@ -9,6 +9,7 @@ struct HomeCategoryBar:View {
     let tabs:[String]
     let selected:String
     let select:(String) -> Void
+    @AppStorage("appearancePreset") private var appearancePreset = "liquidGlass"
     @ScaledMetric(relativeTo:.subheadline) private var textSize:CGFloat = 16
     @ScaledMetric(relativeTo:.subheadline) private var rowHeight:CGFloat = 44
     var body:some View {
@@ -32,7 +33,7 @@ struct HomeCategoryBar:View {
                         .frame(width:width,height:rowHeight)
                         .accessibilityIdentifier("home.category.\(tab)")
                 }
-            }
+            }.bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue, in: Capsule(), interactive: true)
         }.frame(height:rowHeight)
     }
 }

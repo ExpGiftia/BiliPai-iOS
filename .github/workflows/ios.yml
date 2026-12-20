@@ -31,12 +31,12 @@ jobs:
   build:
     needs: upstream
     if: github.event_name != 'schedule' || needs.upstream.outputs.changed == 'true'
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+        run: sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Unit tests on iPhone simulator

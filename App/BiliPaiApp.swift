@@ -139,15 +139,16 @@ struct HomeView: View {
     @Environment(Session.self) private var session
     @AppStorage("defaultFeed") private var category = "推荐"
     @AppStorage("topTabs") private var topTabs = "推荐,热门,排行榜,直播,番剧"
+    @AppStorage("appearancePreset") private var appearancePreset = "liquidGlass"
     @State private var catalogRoute:HomeCatalogRoute?
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 12) {
                 NavigationLink { ProfileView() } label: { Cover(url: session.avatar).frame(width: 34, height: 34).clipShape(RoundedRectangle(cornerRadius: 10)) }.accessibilityLabel("个人中心")
                 NavigationLink { SearchView() } label: {
-                    HStack { Image(systemName: "magnifyingglass"); Text("搜索视频、UP主…").font(.subheadline); Spacer() }.foregroundStyle(.secondary).padding(10).background(.thinMaterial, in: Capsule())
+                    HStack { Image(systemName: "magnifyingglass"); Text("搜索视频、UP主…").font(.subheadline); Spacer() }.foregroundStyle(.secondary).padding(10).bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue, in: Capsule(), interactive: true)
                 }.accessibilityLabel("搜索")
-                NavigationLink { SettingsView() } label: { Image(systemName: "gearshape").frame(width: 36, height: 36) }.accessibilityLabel("设置")
+                NavigationLink { SettingsView() } label: { Image(systemName: "gearshape").frame(width: 36, height: 36).bilipaiGlass(appearancePreset == AppearancePreset.liquidGlass.rawValue, in: Circle(), interactive: true) }.accessibilityLabel("设置")
             }.padding(.horizontal)
             HomeCategoryBar(tabs:NavigationOptions.topItems(topTabs),selected:category) { tab in
                 if tab == "直播" { catalogRoute = .live }

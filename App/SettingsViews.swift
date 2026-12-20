@@ -100,12 +100,20 @@ struct SettingsCategoryView: View {
 }
 struct AppearancePreferences: View {
     @AppStorage("appearance") private var appearance = "system"
+    @AppStorage("appearancePreset") private var appearancePreset = "liquidGlass"
     @AppStorage("accent") private var accent = "blue"
     @AppStorage("customAccent") private var customAccent = "007AFF"
     @State private var hexInput = ""
     @AppStorage("fontScale") private var fontScale = 1.0
     var body: some View {
         Form {
+            Section("界面预设") {
+                Picker("界面风格", selection: $appearancePreset) {
+                    ForEach(AppearancePreset.allCases) { preset in Text(preset.title).tag(preset.rawValue) }
+                }.accessibilityIdentifier("settings.appearance.preset")
+                Text("液态玻璃为首页搜索、设置按钮和分区标签启用 iOS 26+ 原生玻璃材质；旧系统会自动降级为磨砂玻璃。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section("界面与主题") {
                 Picker("主题模式",selection:$appearance) { Text("跟随系统").tag("system");Text("浅色模式").tag("light");Text("深色模式").tag("dark") }.accessibilityIdentifier("settings.appearance.mode")
                 Picker("主题颜色",selection:$accent) { Text("iOS 蓝色").tag("blue");Text("樱花粉").tag("pink");Text("薄荷绿").tag("green");Text("紫色").tag("purple");Text("橙色").tag("orange");Text("自定义").tag("custom") }
