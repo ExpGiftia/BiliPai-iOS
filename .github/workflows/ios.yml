@@ -5,6 +5,11 @@ on:
     paths-ignore: ['docs/**', '**.md']
   pull_request:
   workflow_dispatch:
+    inputs:
+      test_only:
+        description: 'Optional XCTest identifier for a focused run'
+        required: false
+        default: ''
   schedule:
     - cron: '23 2 * * *'
 permissions:
@@ -41,6 +46,8 @@ jobs:
         run: brew install xcodegen
       - name: Unit tests on iPhone simulator
         timeout-minutes: 10
+        env:
+          TEST_ONLY: ${{ github.event.inputs.test_only }}
         run: bash scripts/build-ios.sh test
       - name: Export simulator screenshots
         if: always()
