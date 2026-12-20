@@ -45,12 +45,20 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Unit tests on iPhone simulator
-        timeout-minutes: 10
+        timeout-minutes: 15
         env:
           TEST_ONLY: ${{ github.event.inputs.test_only }}
-        run: bash scripts/build-ios.sh test
-      - name: Export simulator screenshots
+        run: python3 scripts/run-with-timeout.py --seconds 600 -- bash scripts/build-ios.sh test
+      - name: Upload test log on failure
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log-${{ github.run_number }}
+          path: build/logs/test.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Export simulator screenshots
+        if: success()
         timeout-minutes: 3
         run: |
           if [ -d build/Tests.xcresult ]; then
